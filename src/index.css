@@ -1,0 +1,277 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════
+   CSS VARIABLES — Dark Mode (default)
+   DAGAR colour theme: Deep Indigo + Amber Gold
+   ═══════════════════════════════════════════════ */
+:root {
+  --neon:        #f59e0b;
+  --neon-dim:    rgba(245,158,11,0.15);
+  --bg:          #0d0a1a;
+  --bg2:         #120f22;
+  --surface:     #1a1530;
+  --card:        #1a1530;
+  --card-border: rgba(245,158,11,0.15);
+  --card-hover:  rgba(245,158,11,0.35);
+  --text:        #f1eeff;
+  --text-muted:  #7c6fa0;
+  --text-dim:    #4e4470;
+  --divider:     rgba(245,158,11,0.1);
+  --input-bg:    #120f22;
+  --select-bg:   #120f22;
+  --navbar-bg:   rgba(13,10,26,0.92);
+  --footer-bg:   #080612;
+  --tag-bg:      rgba(245,158,11,0.1);
+  --tag-border:  rgba(245,158,11,0.3);
+  --tag-color:   #f59e0b;
+  --accent2:     #8b5cf6;
+}
+
+/* ═══════════════════════════════════════════════
+   CSS VARIABLES — Light Mode
+   ═══════════════════════════════════════════════ */
+html:not(.dark) {
+  --neon:        #d97706;
+  --neon-dim:    rgba(217,119,6,0.12);
+  --bg:          #faf5ff;
+  --bg2:         #f3eaff;
+  --surface:     #ffffff;
+  --card:        #ffffff;
+  --card-border: rgba(139,92,246,0.2);
+  --card-hover:  rgba(139,92,246,0.4);
+  --text:        #1a0a2e;
+  --text-muted:  #6b4fa0;
+  --text-dim:    #a78bc0;
+  --divider:     rgba(139,92,246,0.12);
+  --input-bg:    #ffffff;
+  --select-bg:   #ffffff;
+  --navbar-bg:   rgba(250,245,255,0.93);
+  --footer-bg:   #1a0a2e;
+  --tag-bg:      rgba(217,119,6,0.08);
+  --tag-border:  rgba(217,119,6,0.25);
+  --tag-color:   #b45309;
+  --accent2:     #7c3aed;
+}
+
+/* ═══════════════════════════════════════════════
+   BASE
+   ═══════════════════════════════════════════════ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Rajdhani', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg2); }
+::-webkit-scrollbar-thumb { background: var(--neon); border-radius: 2px; }
+
+/* ═══════════════════════════════════════════════
+   TYPOGRAPHY HELPERS
+   ═══════════════════════════════════════════════ */
+.font-display { font-family: 'Syne', sans-serif; }
+.font-mono-custom { font-family: 'Fira Code', monospace; }
+.text-neon { color: var(--neon); }
+.glow { text-shadow: 0 0 24px color-mix(in srgb, var(--neon) 60%, transparent); }
+.glow-sm { text-shadow: 0 0 12px color-mix(in srgb, var(--neon) 40%, transparent); }
+
+/* ═══════════════════════════════════════════════
+   CARD
+   ═══════════════════════════════════════════════ */
+.volt-card {
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 16px;
+  transition: all 0.3s ease;
+}
+.volt-card:hover {
+  border-color: var(--card-hover);
+  box-shadow: 0 0 30px color-mix(in srgb, var(--neon) 10%, transparent), 0 8px 32px rgba(0,0,0,0.3);
+  transform: translateY(-2px);
+}
+
+/* ═══════════════════════════════════════════════
+   BUTTONS
+   ═══════════════════════════════════════════════ */
+.btn-neon {
+  background: transparent;
+  border: 1px solid var(--neon);
+  color: var(--neon);
+  padding: 10px 24px;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 700;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-neon:hover {
+  background: var(--neon);
+  color: #0d0a1a;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--neon) 45%, transparent);
+}
+
+.btn-neon-solid {
+  background: var(--neon);
+  border: 1px solid var(--neon);
+  color: #0d0a1a;
+  padding: 12px 28px;
+  border-radius: 8px;
+  font-family: 'Syne', sans-serif;
+  font-weight: 800;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  letter-spacing: 0.05em;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.btn-neon-solid:hover {
+  box-shadow: 0 0 32px color-mix(in srgb, var(--neon) 55%, transparent);
+  transform: translateY(-1px);
+  filter: brightness(1.08);
+}
+
+/* ═══════════════════════════════════════════════
+   TAG / BADGE
+   ═══════════════════════════════════════════════ */
+.volt-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 10px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  border: 1px solid var(--tag-border);
+  color: var(--tag-color);
+}
+
+/* ═══════════════════════════════════════════════
+   INPUTS & SELECTS
+   ═══════════════════════════════════════════════ */
+input[type=text],
+input[type=email],
+input[type=password] {
+  background: var(--input-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 10px;
+  padding: 12px 16px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  width: 100%;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+input:focus {
+  outline: none;
+  border-color: var(--neon);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--neon) 12%, transparent);
+}
+input::placeholder { color: var(--text-dim); }
+
+select {
+  background: var(--select-bg);
+  border: 1px solid var(--card-border);
+  color: var(--text);
+  border-radius: 8px;
+  padding: 8px 12px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  width: 100%;
+  cursor: pointer;
+  transition: border-color 0.2s;
+}
+select:focus {
+  outline: none;
+  border-color: var(--neon);
+}
+
+input[type=range] { accent-color: var(--neon); }
+
+/* ═══════════════════════════════════════════════
+   GRID BACKGROUND PATTERN (diamond/dot pattern)
+   ═══════════════════════════════════════════════ */
+.grid-bg {
+  background-image: radial-gradient(circle, rgba(245,158,11,0.06) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+
+/* ═══════════════════════════════════════════════
+   ANIMATIONS
+   ═══════════════════════════════════════════════ */
+@keyframes slideUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: -400px 0; }
+  100% { background-position:  400px 0; }
+}
+@keyframes floatGlow {
+  0%, 100% { transform: translateY(0px) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-20px) scale(1.05); opacity: 1; }
+}
+
+.anim-slide-up { animation: slideUp 0.5s ease forwards; }
+.anim-fade-in  { animation: fadeIn  0.4s ease forwards; }
+
+.delay-1 { animation-delay: 0.05s; opacity: 0; }
+.delay-2 { animation-delay: 0.10s; opacity: 0; }
+.delay-3 { animation-delay: 0.15s; opacity: 0; }
+.delay-4 { animation-delay: 0.20s; opacity: 0; }
+.delay-5 { animation-delay: 0.25s; opacity: 0; }
+.delay-6 { animation-delay: 0.30s; opacity: 0; }
+.delay-7 { animation-delay: 0.35s; opacity: 0; }
+.delay-8 { animation-delay: 0.40s; opacity: 0; }
+
+/* ═══════════════════════════════════════════════
+   SKELETON LOADERS
+   ═══════════════════════════════════════════════ */
+.skeleton {
+  background: linear-gradient(90deg,
+    var(--surface) 25%,
+    color-mix(in srgb, var(--surface) 60%, var(--bg2)) 50%,
+    var(--surface) 75%);
+  background-size: 400px 100%;
+  animation: shimmer 1.4s infinite;
+  border-radius: 8px;
+}
+
+/* ═══════════════════════════════════════════════
+   LIGHT MODE SPECIFIC OVERRIDES
+   ═══════════════════════════════════════════════ */
+html:not(.dark) .grid-bg {
+  background-image: radial-gradient(circle, rgba(139,92,246,0.08) 1px, transparent 1px);
+  background-size: 40px 40px;
+}
+html:not(.dark) .volt-card {
+  box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+html:not(.dark) .volt-card:hover {
+  box-shadow: 0 4px 24px rgba(139,92,246,0.15), 0 1px 4px rgba(0,0,0,0.08);
+}
+html:not(.dark) .btn-neon:hover {
+  color: #fff;
+}
+html:not(.dark) .btn-neon-solid {
+  color: #fff;
+}
